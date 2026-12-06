@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ajwan Alrahili | Game Dev Portfolio</title>
+    <!-- خط بكسل من جوجل -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Cairo:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- 1. شاشة البداية (Start Screen) -->
+    <div id="start-screen" class="screen active">
+      <div class="room-decor">🌙 ✨ 💻 🎮 🪴</div>
+      <h1 class="game-title">AJWAN ALRAHILI</h1>
+      <p class="game-subtitle">CS GRADUATE | GAME DEV & 3D GRAPHICS</p>
+      <button id="play-btn" class="pixel-btn">▶ PLAY</button>
+      <p class="hint-text">Press PLAY to enter the portfolio world</p>
+    </div>
+
+    <!-- 2. شاشة عالم اللعبة (Game World) -->
+    <div id="game-screen" class="screen">
+      <!-- شريط اللاعب العلوي (HUD) -->
+      <div class="hud-bar">
+        <div class="player-info">❤️ LVL 2026 - AJWAN</div>
+        <div class="controls-hint">
+          Use Arrow Keys ⬆️⬇️⬅️➡️ or Click a Building!
+        </div>
+      </div>
+
+      <!-- خريطة القرية -->
+      <div id="game-map">
+        <!-- المبنى الأول: نبذة عني -->
+        <div
+          class="building"
+          id="house-about"
+          style="top: 15%; left: 15%"
+          data-section="about"
+        >
+          <div class="b-icon">🏡</div>
+          <div class="b-sign">ABOUT ME</div>
+        </div>
+        <!-- أزرار تحكم تظهر على شاشات الجوال -->
+        <div id="mobile-controls">
+          <button type="button" class="ctrl-btn" data-dir="up">⬆️</button>
+          <div class="ctrl-row">
+            <button type="button" class="ctrl-btn" data-dir="left">⬅️</button>
+            <button type="button" class="ctrl-btn" data-dir="down">⬇️</button>
+            <button type="button" class="ctrl-btn" data-dir="right">➡️</button>
+          </div>
+        </div>
+
+        <!-- المبنى الثاني: المشاريع -->
+        <div
+          class="building"
+          id="house-projects"
+          style="top: 15%; right: 15%"
+          data-section="projects"
+        >
+          <div class="b-icon">🔭</div>
+          <div class="b-sign">PROJECTS</div>
+        </div>
+
+        <!-- المبنى الثالث: المهارات والجوائز -->
+        <div
+          class="building"
+          id="house-skills"
+          style="bottom: 22%; left: 20%"
+          data-section="skills"
+        >
+          <div class="b-icon">🏆</div>
+          <div class="b-sign">SKILLS & TROPHIES</div>
+        </div>
+
+        <!-- المبنى الرابع: التواصل -->
+        <div
+          class="building"
+          id="house-contact"
+          style="bottom: 22%; right: 20%"
+          data-section="contact"
+        >
+          <div class="b-icon">📮</div>
+          <div class="b-sign">CONTACT</div>
+        </div>
+
+        <!-- الشخصية (اللاعب) -->
+        <div id="player" style="top: 48%; left: 48%">👩‍💻</div>
+      </div>
+
+      <!-- 3. صندوق الحوار والحقيبة (Dialogue & Inventory Modal) -->
+      <div id="dialogue-box" class="hidden">
+        <div class="dialogue-header">
+          <span id="dialogue-title">TITLE</span>
+          <button id="close-dialogue" class="close-btn">X</button>
+        </div>
+        <div class="dialogue-body">
+          <div class="avatar-box">👩‍💻</div>
+          <div id="dialogue-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
