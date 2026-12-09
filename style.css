@@ -65,43 +65,31 @@ body {
 
 .pixel-btn {
   font-family: "Press Start 2P", "Cairo", sans-serif;
-  font-size: 1.1rem;
-  background-color: #8ac926;
-  color: #1b2612;
+  font-size: 0.92rem;
+  background-color: #f48c2a;
+  color: #241409;
   border: 4px solid #fff8e7;
-  padding: 16px 34px;
+  padding: 12px 26px;
   cursor: pointer;
-  box-shadow: 0 6px 0 #4d7c0f;
+  box-shadow: 0 6px 0 #9c4a0c;
   transition:
     transform 0.1s ease,
     background-color 0.15s ease;
-  margin-top: 8px;
+  margin-top: 16px;
 }
 
 .pixel-btn:hover {
-  background-color: #a3e635;
+  background-color: #ffa447;
   transform: translateY(-2px);
 }
 
 .pixel-btn:active {
   transform: translateY(4px);
-  box-shadow: 0 2px 0 #4d7c0f;
-}
-
-.hint-text {
-  font-size: 0.9rem;
-  color: #cbb8d8;
+  box-shadow: 0 2px 0 #9c4a0c;
 }
 
 #game-screen {
   background-color: #7ec850;
-  background-image:
-    radial-gradient(#6ab33e 18%, transparent 19%),
-    radial-gradient(#8fd662 18%, transparent 19%);
-  background-size: 48px 48px;
-  background-position:
-    0 0,
-    24px 24px;
   flex-direction: column;
 }
 
@@ -131,77 +119,46 @@ body {
   position: relative;
   flex: 1;
   width: 100%;
+  background-image: url("images/map.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-#game-map::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 15%;
-  right: 15%;
-  height: 26px;
-  background-color: #d8c3a5;
-  border-top: 3px solid #b09878;
-  border-bottom: 3px solid #b09878;
-  transform: translateY(-50%);
-}
-
+#game-map::before,
 #game-map::after {
-  content: "";
-  position: absolute;
-  top: 18%;
-  bottom: 22%;
-  left: 50%;
-  width: 26px;
-  background-color: #d8c3a5;
-  border-left: 3px solid #b09878;
-  border-right: 3px solid #b09878;
-  transform: translateX(-50%);
+  display: none;
 }
 
 .building {
   position: absolute;
   z-index: 5;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+  width: 28%;
+  height: 32%;
+  background: transparent;
   transition: transform 0.15s ease;
 }
 
 .building:hover {
-  transform: scale(1.08);
+  transform: scale(1.03);
 }
 
-.b-icon {
-  width: 74px;
-  height: 74px;
-  background-color: #fff8e7;
-  border: 4px solid #3d2c1e;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.3rem;
-  box-shadow: 0 5px 0 #3d2c1e;
-}
-
+.b-icon,
 .b-sign {
-  background-color: #5c3a21;
-  color: #fff8e7;
-  border: 3px solid #f4d58d;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-family: "Press Start 2P", "Cairo", sans-serif;
-  font-size: 0.65rem;
-  box-shadow: 0 3px 0 #2b180b;
+  display: none !important;
 }
 
 #player {
   position: absolute;
   z-index: 8;
-  font-size: 2.5rem;
+  width: 68px;
+  height: 68px;
+  background-image: url("images/player.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-size: 0;
   transform: translate(-50%, -50%);
   filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.35));
   transition:
@@ -260,12 +217,18 @@ body {
 }
 
 .avatar-box {
-  font-size: 2.6rem;
+  width: 105px;
+  height: 105px;
   background-color: #f4e6c8;
+  background-image: url("images/player.png");
+  background-size: 170%;
+  background-position: 50% 8%;
+  background-repeat: no-repeat;
   border: 3px solid #3d2c1e;
   border-radius: 8px;
-  padding: 8px;
+  font-size: 0;
   flex-shrink: 0;
+  image-rendering: pixelated;
 }
 
 #dialogue-content {
@@ -380,19 +343,9 @@ body {
     font-size: 0.78rem;
   }
 
-  .b-icon {
+  #player {
     width: 52px;
     height: 52px;
-    font-size: 1.6rem;
-  }
-
-  .b-sign {
-    font-size: 0.5rem;
-    padding: 3px 6px;
-  }
-
-  #player {
-    font-size: 2rem;
   }
 
   #mobile-controls {
@@ -403,4 +356,51 @@ body {
     flex-direction: column;
     max-height: 220px;
   }
+}
+/* خلفية شاشة البداية */
+#start-screen {
+  position: relative;
+  background-image:
+    linear-gradient(rgba(20, 14, 32, 0.52), rgba(20, 14, 32, 0.58)),
+    url("images/start.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* طبقة خفيفة خلف النصوص والزر عشان يسهل قراءتها فوق الغرفة */
+#start-screen > * {
+  position: relative;
+  z-index: 2;
+}
+/* مسافات أوسع بين الأسطر والعناصر في شاشة البداية */
+#start-screen {
+  gap: 24px !important;
+  padding: 28px 20px !important;
+}
+
+/* تصغير العنوان الرئيسي قليلاً مع تباعد أسطر مريح */
+.game-title {
+  font-size: clamp(1.2rem, 2.5vw, 1.9rem) !important;
+  line-height: 1.65 !important;
+}
+
+/* تصغير السطر الفرعي وإعطاؤه مساحة */
+.game-subtitle {
+  font-size: 0.9rem !important;
+  line-height: 1.75 !important;
+  max-width: 720px;
+}
+
+/* تصغير زر البداية قليلاً */
+#start-screen .pixel-btn:not(.lang-toggle) {
+  font-size: 0.92rem !important;
+  padding: 12px 26px !important;
+  margin-top: 4px !important;
+}
+
+/* تصغير نص التلميح الأخير */
+.hint-text {
+  font-size: 0.8rem !important;
+  line-height: 1.6 !important;
 }
